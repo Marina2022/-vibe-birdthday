@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@font-face {
+  font-family: "UNCAGE";
+  src: url("/fonts/uncage/UNCAGE-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UNCAGE";
+  src: url("/fonts/uncage/UNCAGE-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UNCAGE";
+  src: url("/fonts/uncage/UNCAGE-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UNCAGE";
+  src: url("/fonts/uncage/UNCAGE-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/Manrope-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/Manrope-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/Manrope-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/Manrope-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/Manrope-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/Manrope-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope/Manrope-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: black;
+  --foreground: #ededed;
+  --primary: #d387ff;
+  --muted-foreground: #a1a1aa;
+}
+
+/* Prevent horizontal scroll and make media responsive */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#__next {
+  overscroll-behavior-x: none;
+}
+body {
+  overflow-x: hidden;
+}
+html,
+body,
+#__next {
+  overscroll-behavior-x: none;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+/* ensure the Next.js root cannot exceed viewport width */
+#__next {
+  display: block;
+}
+
+/* Ensure carriage of safe area insets on iOS */
+:root {
+  --safe-x: env(safe-area-inset-left);
+  --safe-y: env(safe-area-inset-top);
+}
+
+@theme inline {
+  --font-sans: "UNCAGE", sans-serif;
+  --font-mono: "Manrope", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-muted-foreground: var(--muted-foreground);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Typographic improvements for the "reasons" block */
+.reasons-text {
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* Show mobile-only content only under 600px; show desktop from 600px+ */
+.only-mobile {
+  display: inline;
+}
+.only-desktop {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .only-mobile {
+    display: none;
+  }
+  .only-desktop {
+    display: inline;
+  }
+}
+
+/* Tablet (600px - 1024px): make hero image fill background */
+@media (min-width: 600px) and (max-width: 1024px) {
+  .hero-tablet {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-position: bottom;
+  }
+}
+
+/* Allow normal whitespace (line breaks) for very small screens under 410px
+   This ensures long inline words (e.g., VIBE) can wrap to the next line */
+@media (max-width: 410px) {
+  .break-under-400 {
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+}
